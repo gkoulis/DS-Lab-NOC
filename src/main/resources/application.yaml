@@ -16,6 +16,6 @@ springdoc:
     path: /swagger-ui.html
 
 routee:
-  app-id: 5bba56ece4b0a43fbf239aae
-  app-secret: kDsvtwHe3w
+  app-id: 6aef411658402d0001f73507
+  app-secret: 2Uf4K8bv2U
   sender: HUANOC
