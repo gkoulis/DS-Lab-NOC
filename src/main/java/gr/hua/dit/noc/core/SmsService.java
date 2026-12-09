@@ -10,5 +10,7 @@ import gr.hua.dit.noc.core.model.SendSmsResult;
  */
 public interface SmsService {
 
+    boolean isConfigured();
+
     SendSmsResult send(final SendSmsRequest sendSmsRequest);
 }

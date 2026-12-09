@@ -1,12 +1,17 @@
 spring:
   application:
     name: HUA NOC Services
-  cache:
-    type: caffeine
-    caffeine:
-      spec: expireAfterWrite=10m
+
+  datasource:
+    url: jdbc:h2:file:./LOCAL_DATA/h2/noc
+    username: sa
+    password: ${NOC_DB_PASSWORD}
+  sql:
+    init:
+      mode: always
 
 server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
   port: 8081
 
 springdoc:
@@ -16,6 +21,13 @@ springdoc:
     path: /swagger-ui.html
 
 routee:
-  app-id: 6aef411658402d0001f73507
-  app-secret: 2Uf4K8bv2U
-  sender: HUANOC
+  app-id: ${ROUTEE_APP_ID:}
+  app-secret: ${ROUTEE_APP_SECRET:}
+  sender: ${ROUTEE_SENDER:HUANOC}
+
+noc:
+  directory:
+    max-requests: ${NOC_LOOKUP_LIMIT:60}
+    window: ${NOC_LOOKUP_WINDOW:1m}
+  jwt-key: ${NOC_JWT_KEY}
+  client-secret: ${NOC_CLIENT_SECRET}

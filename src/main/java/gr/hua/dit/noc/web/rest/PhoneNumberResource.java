@@ -2,6 +2,7 @@ package gr.hua.dit.noc.web.rest;
 
 import gr.hua.dit.noc.core.PhoneNumberService;
 import gr.hua.dit.noc.core.model.PhoneNumberValidationResult;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Dimitris Gkoulis
  */
+@SecurityRequirement(name = "bearer")
 @RestController
 @RequestMapping("/api/v1/phone-numbers")
 public class PhoneNumberResource {
@@ -20,7 +22,6 @@ public class PhoneNumberResource {
     private final PhoneNumberService phoneNumberService;
 
     public PhoneNumberResource(final PhoneNumberService phoneNumberService) {
-        if (phoneNumberService == null) throw new NullPointerException();
         this.phoneNumberService = phoneNumberService;
     }
 

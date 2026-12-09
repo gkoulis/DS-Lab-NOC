@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class HuaNocServicesApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(HuaNocServicesApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(HuaNocServicesApplication.class, args);
+    }
 }

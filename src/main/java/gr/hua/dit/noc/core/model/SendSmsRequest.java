@@ -1,7 +1,8 @@
 package gr.hua.dit.noc.core.model;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 /**
  * DTO for requesting SMS send.
@@ -9,9 +10,8 @@ import jakarta.validation.constraints.NotNull;
  * @author Dimitris Gkoulis
  * @see gr.hua.dit.noc.core.SmsService
  * @see gr.hua.dit.noc.core.impl.RouteeSmsService
- * @see gr.hua.dit.noc.core.impl.MockSmsService
  */
 public record SendSmsRequest(
-    @NotNull @NotBlank String e164,
-    @NotNull @NotBlank String content
+    @NotBlank @Pattern(regexp = "[+][1-9][0-9]{6,14}") String e164,
+    @NotBlank @Size(max = 1000) String content
 ) {}

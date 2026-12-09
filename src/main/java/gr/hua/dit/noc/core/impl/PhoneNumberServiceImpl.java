@@ -5,9 +5,8 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.Phonenumber;
 import gr.hua.dit.noc.core.PhoneNumberService;
 import gr.hua.dit.noc.core.model.PhoneNumberValidationResult;
-import org.springframework.stereotype.Service;
-
 import java.util.Locale;
+import org.springframework.stereotype.Service;
 
 /**
  * libphonenumber-based implementation of {@link PhoneNumberService}.
@@ -27,10 +26,17 @@ public class PhoneNumberServiceImpl implements PhoneNumberService {
 
     @Override
     public PhoneNumberValidationResult validatePhoneNumber(final String rawPhoneNumber) {
-        if (rawPhoneNumber == null) return PhoneNumberValidationResult.invalid(rawPhoneNumber);
-        if (rawPhoneNumber.isBlank()) return PhoneNumberValidationResult.invalid(rawPhoneNumber);
+        if (rawPhoneNumber == null) {
+            return PhoneNumberValidationResult.invalid(rawPhoneNumber);
+        }
+        if (rawPhoneNumber.isBlank()) {
+            return PhoneNumberValidationResult.invalid(rawPhoneNumber);
+        }
         try {
             final Phonenumber.PhoneNumber phoneNumber = this.phoneNumberUtil.parse(rawPhoneNumber, this.defaultRegion);
+            if (!this.phoneNumberUtil.isValidNumber(phoneNumber)) {
+                return PhoneNumberValidationResult.invalid(rawPhoneNumber);
+            }
             return PhoneNumberValidationResult.valid(
                     rawPhoneNumber,
                     this.phoneNumberUtil.getNumberType(phoneNumber).name().toLowerCase(Locale.ROOT),
